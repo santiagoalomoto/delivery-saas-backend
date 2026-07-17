@@ -4,8 +4,8 @@ const restaurantSchema = z.object({
   name: z.string().min(3),
   description: z.string().optional(),
   address: z.string().min(3),
-  latitude: z.number(),
-  longitude: z.number(),
+  latitude: z.coerce.number({ message: "Latitude must be a valid number" }),
+  longitude: z.coerce.number({ message: "Longitude must be a valid number" }),
   logo: z.string().optional(),
   banner: z.string().optional()
 });
